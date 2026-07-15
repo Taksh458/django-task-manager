@@ -1,0 +1,30 @@
+:root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #09111f; color: #e8eef8; }
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; background: radial-gradient(circle at 15% 10%, rgba(61, 141, 255, .18), transparent 35%), radial-gradient(circle at 85% 20%, rgba(131, 91, 255, .16), transparent 30%); }
+.shell { position: relative; width: min(1100px, 92%); margin: auto; padding: 64px 0; }
+.eyebrow { color: #83b4ff; letter-spacing: .14em; text-transform: uppercase; font-size: .78rem; }
+h1 { font-size: clamp(2.3rem, 6vw, 4.8rem); margin: .2em 0; max-width: 800px; }
+header > p:last-child { color: #aab7cc; max-width: 660px; }
+.panel, .task-card, .empty { background: rgba(17, 29, 49, .82); border: 1px solid #263a5b; border-radius: 20px; box-shadow: 0 18px 60px rgba(0,0,0,.2); }
+.panel { padding: 24px; margin: 38px 0 22px; }
+.task-form { display: grid; grid-template-columns: 2fr 2fr .6fr auto; gap: 14px; align-items: end; }
+label { display: block; color: #aab7cc; margin-bottom: 6px; font-size: .85rem; }
+input, textarea { width: 100%; border: 1px solid #354b6f; background: #0c1728; color: white; border-radius: 10px; padding: 11px; }
+button, .filters a { border: 0; border-radius: 10px; padding: 12px 15px; background: #397cf5; color: white; font-weight: 700; cursor: pointer; text-decoration: none; }
+.filters { display: flex; flex-wrap: wrap; gap: 9px; margin: 24px 0; }
+.filters a { background: #14243c; color: #aebed5; }
+.filters a.active { background: #397cf5; color: white; }
+.task-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.task-card { padding: 22px; border-top: 3px solid #518ff8; }
+.task-card.status-completed { opacity: .76; border-top-color: #4dd2a3; }
+.task-card.status-in_progress { border-top-color: #f0b34a; }
+.status, .priority { font-size: .75rem; padding: 5px 8px; border-radius: 999px; background: #172a46; color: #9fc1f8; }
+.priority { float: right; }
+.task-card p { color: #9eabc0; min-height: 48px; }
+.actions { display: flex; gap: 8px; }
+.danger { background: #752e45; }
+.message { padding: 12px 16px; border-radius: 10px; background: #164c3d; margin-top: 20px; }
+.errorlist { color: #ff9ab2; margin: 6px 0; padding-left: 20px; }
+.empty { padding: 30px; color: #aab7cc; }
+@media (max-width: 850px) { .task-form, .task-grid { grid-template-columns: 1fr; } }

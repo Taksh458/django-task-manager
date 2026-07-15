@@ -1,0 +1,60 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Manager | Takshil Sanghvi</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <p class="eyebrow">Django · SQLite · QA</p>
+      <h1>Task workflow dashboard</h1>
+      <p>Create, prioritise, filter, and complete work with server-side validation.</p>
+    </header>
+
+    {% if messages %}
+      {% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}
+    {% endif %}
+
+    <section class="panel">
+      <h2>Add task</h2>
+      <form method="post" action="{% url 'task-create' %}" class="task-form">
+        {% csrf_token %}
+        <div>{{ form.title.label_tag }}{{ form.title }}{{ form.title.errors }}</div>
+        <div>{{ form.description.label_tag }}{{ form.description }}{{ form.description.errors }}</div>
+        <div>{{ form.priority.label_tag }}{{ form.priority }}{{ form.priority.errors }}</div>
+        <button type="submit">Create task</button>
+      </form>
+    </section>
+
+    <nav class="filters" aria-label="Task filters">
+      <a class="{% if active_filter == 'all' %}active{% endif %}" href="{% url 'task-list' %}">All {{ counts.all }}</a>
+      <a class="{% if active_filter == 'todo' %}active{% endif %}" href="?status=todo">To do {{ counts.todo }}</a>
+      <a class="{% if active_filter == 'in_progress' %}active{% endif %}" href="?status=in_progress">In progress {{ counts.in_progress }}</a>
+      <a class="{% if active_filter == 'completed' %}active{% endif %}" href="?status=completed">Completed {{ counts.completed }}</a>
+    </nav>
+
+    <section class="task-grid">
+      {% for task in tasks %}
+        <article class="task-card status-{{ task.status }}">
+          <div>
+            <span class="status">{{ task.get_status_display }}</span>
+            <span class="priority">P{{ task.priority }}</span>
+          </div>
+          <h2>{{ task.title }}</h2>
+          <p>{{ task.description|default:"No description supplied." }}</p>
+          <div class="actions">
+            <form method="post" action="{% url 'task-status' task.id %}">{% csrf_token %}<button>Move status</button></form>
+            <form method="post" action="{% url 'task-delete' task.id %}">{% csrf_token %}<button class="danger">Delete</button></form>
+          </div>
+        </article>
+      {% empty %}
+        <div class="empty">No tasks match this filter.</div>
+      {% endfor %}
+    </section>
+  </main>
+</body>
+</html>
